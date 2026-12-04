@@ -10,144 +10,15 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="global.css" />
+    <!-- <link rel="stylesheet" href="" /> -->
   </head>
   <body>
     <!-- Navbar -->
+    <main>
       <div class="navbar"></div>
-      <div class="page">
-        <h1 class="page-title">Tiket saya</h1>
-        <div class="card-container">
-          <article class="ticket">
-          <div class="ticket-main">
-            <div class="ticket-info">
-              <span class="badge badge-category">Konser</span>
-              <h2 class="event-name">Senja di Kota - Indie Fest</h2>
-
-              <p class="event-meta">
-                Jumat, 1 Januari 2027<br />
-                GOR Soemantri, Jakarta
-              </p>
-
-              <p class="holder">
-                <strong>Budi Santoso</strong><br />
-                <span>Early Bird</span>
-              </p>
-            </div>
-
-            <svg
-              class="qr"
-              viewBox="0 0 21 21"
-              role="img"
-              aria-label="QR code tiket"
-              shape-rendering="crispEdges"
-            >
-              <!-- QR Code -->
-              <!-- finder kiri atas -->
-              <path fill-rule="evenodd" d="M0 0h8v8H0zM2 2v4h4V2z" />
-              <rect x="3" y="3" width="2" height="2" />
-              <!-- finder kanan atas -->
-              <path fill-rule="evenodd" d="M13 0h8v8h-8zM15 2v4h4V2z" />
-              <rect x="16" y="3" width="2" height="2" />
-              <!-- finder kiri bawah -->
-              <path fill-rule="evenodd" d="M0 13h8v8H0zM2 15v4h4v-4z" />
-              <rect x="3" y="16" width="2" height="2" />
-              <!-- titik data -->
-              <rect x="9" y="1" width="2" height="2" />
-              <rect x="9" y="5" width="2" height="2" />
-              <rect x="10" y="10" width="2" height="2" />
-              <rect x="13" y="10" width="2" height="2" />
-              <rect x="17" y="11" width="2" height="2" />
-              <rect x="10" y="14" width="2" height="2" />
-              <rect x="15" y="14" width="2" height="2" />
-              <rect x="12" y="17" width="2" height="2" />
-              <rect x="18" y="16" width="2" height="2" />
-              <rect x="16" y="19" width="2" height="2" />
-              <rect x="9" y="18" width="2" height="2" />
-            </svg>
-          </div>
-
-          <div class="ticket-divider" aria-hidden="true"></div>
-
-          <div class="ticket-footer">
-            <div>
-              <span class="code-label">Kode tiket</span>
-              <span class="code">EVT-K7Q2-9XA1</span>
-            </div>
-            <span class="badge badge-status">Belum check-in</span>
-          </div>
-        </article>
-        <article class="ticket">
-          <div class="ticket-main">
-            <div class="ticket-info">
-              <span class="badge badge-category">Konser</span>
-              <h2 class="event-name">Senja di Kota - Indie Fest</h2>
-
-              <p class="event-meta">
-                Jumat, 1 Januari 2027<br />
-                GOR Soemantri, Jakarta
-              </p>
-
-              <p class="holder">
-                <strong>Budi Santoso</strong><br />
-                <span>Early Bird</span>
-              </p>
-            </div>
-
-            <svg
-              class="qr"
-              viewBox="0 0 21 21"
-              role="img"
-              aria-label="QR code tiket"
-              shape-rendering="crispEdges"
-            >
-              <!-- QR Code -->
-              <!-- finder kiri atas -->
-              <path fill-rule="evenodd" d="M0 0h8v8H0zM2 2v4h4V2z" />
-              <rect x="3" y="3" width="2" height="2" />
-              <!-- finder kanan atas -->
-              <path fill-rule="evenodd" d="M13 0h8v8h-8zM15 2v4h4V2z" />
-              <rect x="16" y="3" width="2" height="2" />
-              <!-- finder kiri bawah -->
-              <path fill-rule="evenodd" d="M0 13h8v8H0zM2 15v4h4v-4z" />
-              <rect x="3" y="16" width="2" height="2" />
-              <!-- titik data -->
-              <rect x="9" y="1" width="2" height="2" />
-              <rect x="9" y="5" width="2" height="2" />
-              <rect x="10" y="10" width="2" height="2" />
-              <rect x="13" y="10" width="2" height="2" />
-              <rect x="17" y="11" width="2" height="2" />
-              <rect x="10" y="14" width="2" height="2" />
-              <rect x="15" y="14" width="2" height="2" />
-              <rect x="12" y="17" width="2" height="2" />
-              <rect x="18" y="16" width="2" height="2" />
-              <rect x="16" y="19" width="2" height="2" />
-              <rect x="9" y="18" width="2" height="2" />
-            </svg>
-          </div>
-
-          <div class="ticket-divider" aria-hidden="true"></div>
-
-          <div class="ticket-footer">
-            <div>
-              <span class="code-label">Kode tiket</span>
-              <span class="code">EVT-K7Q2-9XA1</span>
-            </div>
-            <span class="badge badge-status">Belum check-in</span>
-          </div>
-        </article>
-        </div>
-      </div>
+      <div class="ticket-container"></div>
+      <div class="footer"></div>
+    </main>
   </body>
-  <script>
-    const navbar = document.querySelector(".navbar");
-    fetch("navbar.html")
-      .then((response) => response.text())
-      .then((html) => {
-        navbar.innerHtml = html;
-      })
-      .catch((error) => {
-        throw new('Failed to load navbar.html: ' + error);
-      });
-  </script>
+  <script src="/js/layout.js"></script>
 </html>

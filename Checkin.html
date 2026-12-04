@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check-in - Panggung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/Checkin.css">
+</head>
+<body>
+
+  <!-- ===== Topbar ===== -->
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-logo">P</span>
+      <span class="brand-name">Panggung</span>
+    </a>
+
+    <nav class="top-nav">
+      <a href="index.html">Beranda</a>
+      <a href="#">Tiket saya</a>
+      <a href="#" class="active">Admin</a>
+
+      <div class="user">
+        <span class="avatar">AD</span>
+        <div class="user-info">
+          <strong>Halo, Admin</strong>
+          <small>Administrator</small>
+        </div>
+      </div>
+      <a href="#">Keluar</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar">
+      <div>
+        <p class="side-label">Ruang kerja</p>
+        <nav class="side-nav">
+          <a href="#"><span class="icon">&#8962;</span>Dashboard</a>
+          <a href="#"><span class="icon">&#9639;</span>Event</a>
+          <a href="#"><span class="icon">&#9670;</span>Kategori tiket</a>
+          <a href="#"><span class="icon">&#9636;</span>Pesanan</a>
+          <a href="#" class="active"><span class="icon">&#10003;</span>Check-in</a>
+        </nav>
+      </div>
+
+      <div class="side-foot">
+        <small>Login sebagai</small>
+        <strong>Admin Panggung</strong>
+        <small>&copy; 2026 Panggung</small>
+      </div>
+    </aside>
+
+    <!-- ===== Konten ===== -->
+    <main class="content">
+      <p class="eyebrow">Validasi tiket</p>
+      <h1>Check-in</h1>
+      <p class="subtitle">Validasi e-ticket dan catat kehadiran peserta.</p>
+
+      <div class="grid">
+
+        <!-- Kartu validasi -->
+        <section class="card">
+          <h2>Validasi e-ticket</h2>
+          <p class="desc">Masukkan kode tiket peserta untuk memeriksa tiket dan mencatat kehadiran.</p>
+
+          <form class="validate" action="#" method="post">
+            <div class="field">
+              <label for="kode">Kode e-ticket</label>
+              <input type="text" id="kode" name="kode" placeholder="Contoh: EVT-2026-001">
+            </div>
+            <button type="submit" class="btn-primary"><span>&#10003;</span> Validasi tiket</button>
+          </form>
+
+          <p class="hint">Arahkan pemindai tiket atau masukkan kode yang tertera pada e-ticket.</p>
+        </section>
+
+        <!-- Kartu panduan -->
+        <aside class="card guide">
+          <h2>Panduan check-in</h2>
+          <p class="desc small">Proses validasi peserta di lokasi event.</p>
+
+          <ol class="steps">
+            <li>
+              <span class="num">1</span>
+              <div>
+                <strong>Temukan kode tiket</strong>
+                <p>Peserta menunjukkan e-ticket dari email konfirmasi.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">2</span>
+              <div>
+                <strong>Masukkan kode</strong>
+                <p>Ketik kode unik yang tertera di e-ticket peserta.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num">3</span>
+              <div>
+                <strong>Konfirmasi kehadiran</strong>
+                <p>Periksa nama peserta sebelum menyelesaikan check-in.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="stat">
+            <span class="stat-icon">&#10003;</span>
+            <div>
+              <p><strong>248</strong> peserta telah check-in</p>
+              <small>dari 322 tiket terjual</small>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

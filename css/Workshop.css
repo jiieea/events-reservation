@@ -1,0 +1,245 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    background: #f7f8fc;
+    color: #1a1d2e;
+}
+
+.workshop {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+.workshop-head {
+    margin-bottom: 24px;
+}
+
+.workshop-head h2 {
+    font-size: 24px;
+}
+
+/* ---------- Carousel ---------- */
+.carousel {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 16px;
+    scrollbar-width: none;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.card-outer {
+    flex: 0 0 calc((100% - 48px) / 3);
+    /* 3 kartu per layar */
+    scroll-snap-align: start;
+    background: #fff;
+    border: 1px solid #e3e6f0;
+    border-radius: 28px;
+    padding: 28px;
+}
+
+.card {
+    position: relative;
+    height: 100%;
+    background: #fff;
+    border: 1px solid #dfe3ef;
+    border-radius: 24px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+}
+
+.badge {
+    align-self: flex-start;
+    background: #e4e8ff;
+    color: #3b45c4;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+.card h3 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 18px 0 12px;
+}
+
+.meta {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #5d6275;
+}
+
+/* garis putus-putus ala tiket */
+.divider {
+    position: relative;
+    border-top: 2px dashed #dfe3ef;
+    margin: 24px -28px 18px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border: 1px solid #dfe3ef;
+    border-radius: 50%;
+}
+
+.divider::before {
+    left: -11px;
+}
+
+.divider::after {
+    right: -11px;
+}
+
+.label {
+    font-size: 14px;
+    color: #5d6275;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 4px 0 12px;
+}
+
+.btn {
+    align-self: flex-start;
+    background: #2447f5;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-top: auto;
+}
+
+.btn:hover {
+    background: #1a37cc;
+}
+
+.btn:focus-visible,
+.nav-btn:focus-visible {
+    outline: 3px solid #9aa9ff;
+    outline-offset: 2px;
+}
+
+/* ---------- Titik navigasi (link anchor, tanpa JS) ---------- */
+.dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.dots a {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #cfd5ea;
+    transition: width .2s, background .2s;
+}
+
+.dots a:hover {
+    background: #2447f5;
+    width: 24px;
+}
+
+.dots a:focus-visible {
+    outline: 3px solid #9aa9ff;
+    outline-offset: 3px;
+}
+
+/* ---------- Tombol panah (browser yang mendukung, mis. Chrome terbaru) ---------- */
+@supports selector(::scroll-button(left)) {
+
+    .carousel::scroll-button(left),
+    .carousel::scroll-button(right) {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid #dfe3ef;
+        background: #fff;
+        color: #1a1d2e;
+        font-size: 24px;
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+    }
+
+    .carousel::scroll-button(left) {
+        content: "9" / "Sebelumnya";
+        left: -8px;
+    }
+
+    .carousel::scroll-button(right) {
+        content: "A" / "Berikutnya";
+        right: -8px;
+    }
+
+    .carousel::scroll-button(*):hover {
+        background: #2447f5;
+        color: #fff;
+    }
+
+    .carousel::scroll-button(*):disabled {
+        opacity: .4;
+        cursor: default;
+    }
+
+    .carousel-wrap {
+        position: relative;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .card-outer {
+        flex-basis: calc((100% - 24px) / 2);
+    }
+
+    /* 2 kartu */
+}
+
+@media (max-width: 600px) {
+    .card-outer {
+        flex-basis: 85%;
+        padding: 18px;
+    }
+
+    /* 1 kartu + intip */
+    .card {
+        padding: 22px;
+    }
+
+    .divider {
+        margin-left: -22px;
+        margin-right: -22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel {
+        scroll-behavior: auto;
+    }
+}

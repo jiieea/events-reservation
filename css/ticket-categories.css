@@ -95,9 +95,11 @@
   grid-template-columns: minmax(0, 1fr) 20rem;
   gap: 1.5rem;
   align-items: start;
+  min-width: 0;
 }
 
 .tk-panel {
+  min-width: 0;
   background: var(--tk-surface);
   border: 1px solid var(--tk-line);
   border-radius: 1rem;
@@ -111,6 +113,10 @@
   gap: 1rem;
   flex-wrap: wrap;
   margin-bottom: 1.25rem;
+}
+
+.tk-panel__head > div {
+  min-width: 0;
 }
 
 .tk-panel h2 {
@@ -129,6 +135,8 @@
 }
 
 .tk-select {
+  width: min(100%, 18rem);
+  min-width: 0;
   min-height: 2.5rem;
   max-width: 100%;
   padding: 0 2rem 0 0.8rem;
@@ -222,6 +230,7 @@
 .tk-ticket__name {
   margin: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
   font-family: "Bricolage Grotesque", sans-serif;
@@ -242,15 +251,18 @@
   margin: 0.3rem 0 0.9rem;
   color: var(--tk-muted);
   font-size: 0.9rem;
+  overflow-wrap: anywhere;
 }
 
 .tk-price {
+  max-width: 100%;
   font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 800;
   font-size: 1.3rem;
   line-height: 1;
   color: var(--tk-ink);
   white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .tk-status {
@@ -279,9 +291,12 @@
 }
 
 .tk-meter__label strong {
+  min-width: 0;
   color: var(--tk-ink);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .tk-meter {
@@ -306,7 +321,7 @@
 
 .tk-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin: 1.25rem 0;
   padding: 1.25rem 0;
@@ -319,12 +334,14 @@
 }
 
 .tk-stat dd {
+  min-width: 0;
   margin: 0.25rem 0 0;
   font-family: "Bricolage Grotesque", sans-serif;
   font-weight: 800;
   font-size: 1.75rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
 .tk-summary .tk-meter {
@@ -339,7 +356,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1000px) {
   .tk-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .tk-summary {
@@ -365,12 +382,19 @@
 
   .tk-ticket__stub {
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    min-width: 0;
+    gap: 0.5rem 0.75rem;
     border-left: 0;
     border-top: 2px dashed var(--tk-line);
     border-radius: 0 0 0.9rem 0.9rem;
     text-align: left;
+  }
+
+  .tk-price {
+    white-space: normal;
   }
 
   .tk-ticket__stub::before,
@@ -388,6 +412,44 @@
 
   .tk-ticket__stub::after {
     right: -0.55rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .tk-panel__head {
+    align-items: stretch;
+  }
+
+  .tk-select {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .tk-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .tk-page {
+    padding-inline: 0.75rem;
+  }
+
+  .tk-panel {
+    padding: 0.9rem;
+  }
+
+  .tk-ticket__main {
+    padding-inline: 0.9rem;
+  }
+
+  .tk-ticket__stub {
+    padding-inline: 0.9rem;
+  }
+
+  .tk-stats {
+    gap: 0.5rem;
   }
 }
 

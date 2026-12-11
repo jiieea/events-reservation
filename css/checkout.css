@@ -199,3 +199,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 380px) {
+  .co-total {
+    flex-wrap: wrap;
+    font-size: 1rem;
+  }
+
+  .co-item-total {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .co-code-list li {
+    padding-inline: 0.7rem;
+  }
+}

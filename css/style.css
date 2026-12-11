@@ -246,9 +246,6 @@ img {
   font-size: 1rem;
 }
 .site-header {
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 10;
   /* Stick the outer #app-header wrapper instead; this header itself is
      constrained by that wrapper's short height and cannot stick while scrolling. */
   position: relative;
@@ -915,6 +912,20 @@ td {
   }
   .admin__main {
     padding: var(--s-6) var(--s-7) var(--s-7);
+  }
+}
+
+@media (max-width: 479px) {
+  .container {
+    padding-inline: var(--s-3);
+  }
+
+  .admin__main {
+    padding: var(--s-4) var(--s-3) var(--s-6);
+  }
+
+  .admin__main .panel {
+    padding: var(--s-4);
   }
 }
 

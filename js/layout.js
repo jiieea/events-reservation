@@ -76,8 +76,7 @@ function renderLayout() {
     footer.innerHTML = `
       <footer class="site-footer">
         <div class="container site-footer__inner">
-          <span>&copy; ${new Date().getFullYear()} ${APP_NAME}. Tugas akhir semester.</span>
-          <span>Data tersimpan di browser Anda (localStorage).</span>
+          <span>&copy; ${new Date().getFullYear()} ${APP_NAME}.all rights reserved.</span>
         </div>
       </footer>`;
   }

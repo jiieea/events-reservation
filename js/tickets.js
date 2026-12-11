@@ -28,6 +28,7 @@ const Tickets = {
   },
 
   /* items: [{ticketTypeId, qty}]. Dipakai sebelum menyimpan keranjang (dan nanti saat checkout, Hari 9). */
+  // function validateCart untuk fitur checkout
   validateCart(eventId, items, now = Date.now()) {
     const event = DB.find("events", eventId);
     if (!event || event.status !== "published")
@@ -70,6 +71,7 @@ const Tickets = {
     return errors.length ? { ok: false, errors } : { ok: true, total, count };
   },
 
+  // function saveCart untuk menyimpan cart user ke table Cart
   saveCart(eventId, items) {
     try {
       localStorage.setItem(
@@ -89,6 +91,7 @@ const Tickets = {
     }
   },
 
+  // get data cart
   getCart() {
     try {
       return JSON.parse(localStorage.getItem(this.CART_KEY));

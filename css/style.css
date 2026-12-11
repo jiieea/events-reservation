@@ -34,16 +34,36 @@
   box-sizing: border-box;
 }
 html {
+  min-height: 100%;
   -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth !important;
 }
 body {
   margin: 0;
-  scroll-behavior: smooth  !important;
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
   color: var(--ink);
   background: var(--bg);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep the shared footer at the viewport bottom on short pages, after content on long pages. */
+body > #app-header,
+body > #app-footer {
+  flex: 0 0 auto;
+}
+
+body > main,
+body > .admin {
+  flex: 1 0 auto;
+}
+
+body > #app-footer {
+  margin-top: auto;
 }
 h1,
 h2,
@@ -83,7 +103,10 @@ img {
 }
 
 .header-container {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
 }
 .container {
   width: 100%;
@@ -117,49 +140,125 @@ img {
 .countdown {
   display: flex;
   flex-direction: column;
-  align-items: center;     /* horizontal */
-  justify-content: center; /* vertical */
-  min-height: 250px;       /* match the box height */
-  padding: 28px;
-  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 250px;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border-radius: var(--r-md);
   text-align: center;
 }
 
-.countdown-label {
+.countdown .countdown-label {
   margin: 0 0 14px;
-  font-size: 0.95rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  max-width: none;
 }
 
 .countdown-time {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(
+      0,
+      1fr
+    ) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
+  width: 100%;
+  max-width: 360px;
+  gap: clamp(2px, 1vw, 8px);
 }
 
 .countdown-time span {
   display: grid;
-  min-width: 72px;
-  height: 64px;
+  min-width: 0;
+  width: 100%;
+  height: clamp(48px, 6vw, 64px);
   place-items: center;
   color: #1c203f;
   background: #fff;
   border-radius: 10px;
-  font-size: 2rem;
+  font-size: clamp(1.05rem, 3.8vw, 2rem);
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .countdown-time b {
-  font-size: 1.7rem;
+  font-size: clamp(0.85rem, 2.5vw, 1.5rem);
+}
+
+.countdown-units {
+  margin: 8px 0 0;
+  color: inherit;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.02em;
+}
+
+.countdown-detail {
+  margin: 12px 0 0;
+  font-size: 0.9rem !important;
+}
+
+.countdown-link {
+  margin-top: 14px;
+}
+
+.countdown-link[hidden],
+.countdown-time[hidden],
+.countdown-units[hidden] {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .header-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+
+  .hero__content {
+    max-width: 46rem;
+  }
+
+  .hero__countdown {
+    min-height: 0;
+    align-items: flex-start;
+    padding: var(--s-3) 0 0;
+    text-align: left;
+  }
+
+  .hero__countdown .countdown-time {
+    margin-inline: 0;
+  }
 }
 /* ===== Header & navigasi (mobile-first) ===== */
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.nav-container > .brand-logo {
+  padding: 10px 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--primary);
+  color: var(--surface);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+}
 .site-header {
   position: sticky !important;
   top: 0 !important;
   z-index: 10;
+  /* Stick the outer #app-header wrapper instead; this header itself is
+     constrained by that wrapper's short height and cannot stick while scrolling. */
+  position: relative;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
+}
+#app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 .site-header__inner {
   position: relative;
@@ -234,9 +333,6 @@ img {
   border-radius: 8px;
 }
 
-.brand-container {
-  gap: 1rem;
-}
 @media (min-width: 720px) {
   .nav-toggle {
     display: none;
@@ -262,39 +358,39 @@ img {
 }
 
 /* dynamic filter badge */
- .category-filters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin: 1rem 0 1.5rem;
-      }
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
 
-      .category-filters button {
-        border: 1px solid #d6d6d6;
-        background: #fff;
-        color: #333;
-        cursor: pointer;
-        font: inherit;
-        transition:
-          background-color 160ms ease,
-          color 160ms ease,
-          border-color 160ms ease;
-      }
+.category-filters button {
+  border: 1px solid #d6d6d6;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
 
-      .category-filters button:hover {
-        border-color: #222;
-      }
+.category-filters button:hover {
+  border-color: #222;
+}
 
-      .category-filters button.is-active {
-        background: #2b4eff;
-        border-color: #333;
-        color: #fff;
-      }
+.category-filters button.is-active {
+  background: #2b4eff;
+  border-color: #333;
+  color: #fff;
+}
 
-      .category-filters button:focus-visible {
-        outline: 3px solid #f2a900;
-        outline-offset: 3px;
-      } 
+.category-filters button:focus-visible {
+  outline: 3px solid #f2a900;
+  outline-offset: 3px;
+}
 
 /* ===== Footer ===== */
 .site-footer {
@@ -322,14 +418,39 @@ img {
 .hero {
   background: var(--primary);
   color: #fff;
-  padding: var(--s-7) 0;
+  padding-block: clamp(2rem, 6vw, var(--s-7));
 }
 .hero h1 {
-  max-width: 16ch;
+  max-width: 17ch;
+  font-size: clamp(2rem, 5.4vw, 3.2rem);
+  overflow-wrap: anywhere;
 }
 .hero p {
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
   max-width: 46ch;
+}
+
+@media (max-width: 420px) {
+  .hero {
+    padding-block: var(--s-5);
+  }
+
+  .brand-container > p {
+    display: none ;
+  }
+
+  .hero__content h1 {
+    max-width: 15ch;
+  }
+
+  .hero__countdown .countdown-time span {
+    height: 48px;
+    border-radius: 8px;
+  }
+
+  .countdown-units {
+    font-size: 0.68rem !important;
+  }
 }
 
 /* ===== Tombol ===== */

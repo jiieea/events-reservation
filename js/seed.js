@@ -30,6 +30,12 @@ function seedData(force = false) {
     ),
   ]);
 
+  if (!localStorage.getItem(DB.PREFIX + "seeded")) {
+    DB.seedIfEmpty("events", defaultEvents);
+    DB.seedIfEmpty("ticketTypes", defaultTicketTypes);
+    localStorage.setItem(DB.PREFIX + "seeded", "1");
+  }
+
   DB.set("events", [
     {
       id: "evt_1",

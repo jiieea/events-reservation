@@ -2,10 +2,10 @@
 const DB = {
   PREFIX: "evt_",
   TABLES: [
-    "users",
-    "events",
-    "ticketTypes",
-    "orders",
+    "users", // table users
+    "events", // table events
+    "ticketTypes", // table ticketTypes = [VIP , Reguler , Fastrack]
+    "orders", // table order saat user sudah checkout
     "orderItems",
     "eTickets",
   ],
@@ -68,6 +68,13 @@ const DB = {
     const next = rows.filter((r) => r.id !== id);
     this.set(table, next);
     return next.length !== rows.length;
+  },
+
+  seedIfEmpty(table, row) {
+    if (localStorage.getItem(this.PREFIX + table) === null) {
+      return set(table, row);
+    }
+    return false;
   },
 
   clearAll() {

@@ -1,0 +1,292 @@
+/* tiket-logic.css - gaya TAMBAHAN untuk logika kategori tiket (modal, notifikasi, tombol aksi).
+   Berdiri sendiri: tidak bergantung pada tiket-kategori.css / event.css. Warna bisa diganti lewat variabel. */
+.tk-lock {
+  overflow: hidden;
+}
+.tk-overlay,
+.tk-toast {
+  --tk-primary: var(--primary, #2b4eff);
+  --tk-ink: var(--ink, #1a1d3a);
+  --tk-muted: #575c7a;
+  --tk-line: #d9dceb;
+  --tk-danger: #c92d40;
+  font-family: inherit;
+}
+.tk-overlay[hidden],
+.tk-toast[hidden],
+.tk-alert[hidden] {
+  display: none;
+}
+
+/* teks panjang (nama event/kategori tanpa spasi) tidak boleh melebarkan halaman */
+ul.categories .cat .row > span,
+ul.categories .cat .name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* dropdown filter: lebar bawaan <select> mengikuti opsi terpanjang, batasi sebatas kotaknya */
+select[aria-label="Filter event"] {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* aksi tiap kategori */
+.cat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.tk-link {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  color: var(--primary, #2b4eff);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tk-link--danger {
+  color: #c92d40;
+}
+.tk-link:focus-visible,
+.tk-btn:focus-visible,
+.tk-field input:focus-visible,
+.tk-field select:focus-visible {
+  outline: 3px solid #ffd84d;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #1a1d3a;
+}
+
+/* label status di samping nama kategori */
+.tk-status {
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.tk-status--open {
+  background: #d5f2e4;
+  color: #0f6342;
+}
+.tk-status--warn {
+  background: #fff0b3;
+  color: #5c4700;
+}
+.tk-status--muted {
+  background: #eceef8;
+  color: #575c7a;
+}
+
+/* kondisi kosong & info kesiapan event */
+.tk-empty {
+  list-style: none;
+  padding: 24px 8px;
+  color: #575c7a;
+  text-align: center;
+}
+.tk-notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1.5px solid;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.tk-notice ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.tk-notice a {
+  color: inherit;
+  font-weight: 700;
+}
+.tk-notice--ok {
+  border-color: #17855a;
+  background: #e9f7f0;
+  color: #0f6342;
+}
+.tk-notice--warn {
+  border-color: #b7791f;
+  background: #fff6d1;
+  color: #5c4700;
+}
+
+/* modal */
+.tk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px
+    max(12px, env(safe-area-inset-bottom));
+  background: rgba(26, 29, 58, 0.55);
+}
+.tk-modal {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 520px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  color: var(--tk-ink);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.tk-modal:focus {
+  outline: none;
+}
+.tk-modal h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+.tk-modal p {
+  overflow-wrap: anywhere;
+}
+.tk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+.tk-field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.tk-field input,
+.tk-field select {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1.5px solid var(--tk-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tk-ink);
+}
+.tk-field input[aria-invalid="true"],
+.tk-field select[aria-invalid="true"] {
+  border-color: var(--tk-danger);
+}
+.tk-field select:disabled {
+  background: #eceef8;
+  color: var(--tk-muted);
+}
+.tk-row {
+  display: grid;
+  gap: 0 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.tk-hint {
+  color: var(--tk-muted);
+  font-size: 0.82rem;
+}
+.tk-error {
+  color: var(--tk-danger);
+  font-size: 0.85rem;
+}
+.tk-error:empty {
+  display: none;
+}
+.tk-alert {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--tk-danger);
+  border-radius: 8px;
+  background: #fcebed;
+  color: var(--tk-danger);
+}
+.tk-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+.tk-btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--tk-primary);
+  background: #2b4eff;
+  color: #fff;
+  cursor: pointer;
+}
+.tk-btn--ghost {
+  background: transparent;
+  color: var(--tk-primary);
+}
+.tk-btn--danger {
+  background: var(--tk-danger);
+  border-color: var(--tk-danger);
+}
+.tk-btn--sm {
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  margin-top: 4px;
+}
+@media (max-width: 479px) {
+  .tk-row {
+    grid-template-columns: 1fr;
+  }
+  .tk-modal {
+    padding: 18px;
+  }
+  .tk-actions {
+    flex-direction: column-reverse;
+  }
+  .tk-actions .tk-btn {
+    width: 100%;
+  }
+}
+
+/* notifikasi */
+.tk-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 1100;
+  width: min(520px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  color: #fff;
+  background: #17855a;
+  overflow-wrap: anywhere;
+}
+.tk-toast--error {
+  background: #c92d40;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tk-modal {
+    animation: tk-pop 0.15s ease-out;
+  }
+  @keyframes tk-pop {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

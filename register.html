@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar - Panggung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app-header">
+
+  </div>
+  <main id="main" class="container page">
+    <h1>Daftar</h1>
+    <p class="page__sub">Buat akun untuk ikut war tiket.</p>
+    <form class="panel" id="register-form" novalidate>
+      <div class="field"><label for="nama">Nama lengkap</label><input id="nama" name="nama" type="text" autocomplete="name" aria-describedby="nama-error"><span class="field__error" id="nama-error"></span></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error"><span class="field__error" id="email-error"></span></div>
+      <div class="field"><label for="password">Kata sandi (min. 6 karakter)</label><input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-error"><span class="field__error" id="password-error"></span></div>
+      <div class="field"><label for="password2">Ulangi kata sandi</label><input id="password2" name="password2" type="password" autocomplete="new-password" aria-describedby="password2-error"><span class="field__error" id="password2-error"></span></div>
+      <button class="btn" type="submit">Buat akun</button>
+      <p class="hint" style="margin-top:12px">Sudah punya akun? <a href="login.html">Masuk</a></p>
+    </form>
+  </main>
+  <div id="app-footer"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+/* Dashboard admin — page-specific styles only.
+   Sidebar and footer styles live in sidebar.css / layout.js. */
+
+   :root {
+    --dash-bg: #f6f7fb;
+    --dash-ink: #161b3d;
+    --dash-muted: #6b7088;
+    --dash-line: #e8eaf3;
+    --dash-track: #e9ecfb;
+    --dash-primary: #4a55f5;
+  }
+  
+  html,
+  body {
+    margin: 0;
+    min-width: 320px;
+  }
+  
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  
+  .layout {
+    display: flex;
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 0;
+  }
+  
+  .main {
+    flex: 1;
+    min-width: 0;
+    padding: 36px 36px 48px;
+    background: var(--dash-bg);
+  }
+  
+  /* ---------- Cards ---------- */
+  .card {
+    background: #fff;
+    border: 1px solid var(--dash-line);
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(22, 27, 61, 0.06);
+  }
+  
+  /* ---------- Stat cards ---------- */
+  .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    margin-bottom: 28px;
+  }
+  
+  .detail-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 26px;
+  }
+  
+  .detail-stat span {
+    color: var(--dash-muted);
+    font-size: 14px;
+  }
+  
+  .detail-stat strong {
+    color: var(--dash-ink);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  
+  /* ---------- Panels ---------- */
+  .dashboard-panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    gap: 25px;
+    align-items: start;
+  }
+  
+  .panel {
+    padding: 30px;
+  }
+  
+  .panel-title {
+    margin: 0;
+    color: var(--dash-ink);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  
+  .panel-sub {
+    margin: 6px 0 0;
+    color: var(--dash-muted);
+    font-size: 15px;
+  }
+  
+  /* ---------- Quota rows ---------- */
+  .quota-list {
+    margin-top: 28px;
+  }
+  
+  .quota-row {
+    display: grid;
+    grid-template-columns: minmax(90px, 1fr) auto minmax(90px, 1.6fr);
+    align-items: center;
+    gap: 22px;
+    padding: 24px 0;
+    border-top: 1px solid var(--dash-line);
+    color: #4d526b;
+    font-size: 17px;
+  }
+  
+  .quota-row strong {
+    color: var(--dash-ink);
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  
+  .progress {
+    height: 8px;
+    margin: 0;
+    overflow: hidden;
+    background: var(--dash-track);
+    border-radius: 999px;
+  }
+  
+  .progress i {
+    display: block;
+    height: 100%;
+    background: var(--dash-primary);
+    border-radius: 999px;
+  }
+  
+  /* ---------- Quick check-in ---------- */
+  .quick-checkin .field-label {
+    display: block;
+    margin-top: 26px;
+    color: var(--dash-ink);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  
+  .quick-checkin .field {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 18px 0 18px;
+    padding: 16px 18px;
+    color: var(--dash-ink);
+    font: inherit;
+    font-size: 16px;
+    background: #fff;
+    border: 1px solid var(--dash-line);
+    border-radius: 14px;
+    outline: none;
+  }
+  
+  .quick-checkin .field:focus {
+    border-color: var(--dash-primary);
+    box-shadow: 0 0 0 3px rgba(74, 85, 245, 0.15);
+  }
+  
+  .btn-validate {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    background: var(--dash-primary);
+    border-radius: 14px;
+    box-shadow: 0 10px 22px rgba(74, 85, 245, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  
+  .btn-validate:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px rgba(74, 85, 245, 0.38);
+  }
+  
+  
+  /* ===== FULL-SCREEN SHELL (replace the previous force block with this) ===== */
+  html,
+  body {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  
+  body {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-height: 100dvh;
+  }
+  
+  /* navbar and footer: full width, nothing else forced on their children */
+  body > header,
+  body > footer,
+  body > .topbar,
+  body > .footer {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-sizing: border-box;
+  }
+  
+  body > footer,
+  body > .footer {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding: 22px 36px !important;
+  }
+  
+  /* two columns: sidebar | main */
+  body > .layout {
+    display: grid !important;
+    grid-template-columns: var(--sidebar-w, 280px) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    flex: 1 0 auto;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  
+  /* the sidebar column: fixed width, only the container itself (not its children) */
+  .layout > .sitebar_container {
+    width: var(--sidebar-w, 280px) !important;
+    max-width: var(--sidebar-w, 280px) !important;
+    min-height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: var(--dash-navy, #181d45);
+    overflow: hidden;
+  }
+  
+  /* whatever layout.js injects inside the sidebar: fill the column, nothing more */
+  .layout > .sitebar_container > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100%;
+    margin: 0 !important;
+    box-sizing: border-box;
+  }
+  
+  /* main content */
+  .layout > .main {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 36px !important;
+    box-sizing: border-box;
+  }
+  
+  @media (max-width: 980px) {
+    body > .layout {
+      grid-template-columns: 1fr !important;
+    }
+  
+    .layout > .sitebar_container {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 0;
+    }
+  
+    .layout > .main {
+      padding: 24px 20px !important;
+    }
+  }
+  
+  
+  @media (max-width: 980px) {
+    body > .layout {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .main {
+      padding: 24px 20px 36px;
+    }
+  
+    .dashboard-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+  
+    .dashboard-panels {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .panel {
+      padding: 22px;
+    }
+  
+    .quota-row {
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+    }
+  
+    .quota-row .progress {
+      grid-column: 1 / -1;
+    }
+  }
+  

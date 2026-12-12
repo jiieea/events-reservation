@@ -1,48 +1,34 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>login</title>
-
-    <!-- Font (opsional) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-
-    <!-- CSS eksternal (dipakai bersama halaman Daftar) -->
-    <link rel="stylesheet" href="global.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - Panggung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<main class="login-container" id="login">
-    <section class="login">
-        <h1 class="login__title">Masuk</h1>
-        <p class="login__subtitle">Masuk untuk membeli tiket dan melihat e-ticket Anda.</p>
-
-        <form class="form" action="#" method="post" novalidate>
-            <div class="form__group">
-                <label class="form__label" for="email">Email</label>
-                <input class="form__input" type="email" id="email" name="email" autocomplete="email">
-            </div>
-
-            <div class="form__group">
-                <label class="form__label" for="password">Kata sandi</label>
-                <input class="form__input" type="password" id="password" name="password" autocomplete="current-password">
-            </div>
-
-            <button class="btn-login" type="submit">Masuk</button>
-        </form>
-
-        <p class="login__footer">Belum punya akun? <a href="#">Daftar</a></p>
-
-        <div class="info">
-            <strong>Akun uji:</strong>
-            <span>Admin: admin@event.id / admin123</span>
-            <span>Visitor: budi@mail.com / budi123</span>
-        </div>
-    </section>
-</main>
-
+  <div id="app-header"></div>
+  <main id="main" class="container page">
+    <h1>Masuk</h1>
+    <p class="page__sub">Masuk untuk membeli tiket dan melihat e-ticket Anda.</p>
+    <form class="panel" id="login-form" novalidate>
+      <div id="form-error" class="alert alert--error" role="alert" hidden></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="password">Kata sandi</label><input id="password" name="password" type="password" autocomplete="current-password"></div>
+      <button class="btn" type="submit">Masuk</button>
+      <p class="hint" style="margin-top:12px">Belum punya akun? <a href="register.html">Daftar</a></p>
+      <div class="demo-box"><b>Akun uji:</b><br>Admin: admin@event.id / admin123<br>Visitor: budi@mail.com / budi123</div>
+    </form>
+  </main>
+  <div id="app-footer"></div>
+  <script src="js/storage.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/login.js"></script>
 </body>
 </html>

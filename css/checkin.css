@@ -1,0 +1,150 @@
+/* Staff check-in form and camera preview. */
+.checkin-page > h1 {
+  margin-bottom: 0.35rem;
+}
+
+.checkin-panel {
+  max-width: 760px;
+  margin-top: 1.5rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.checkin-panel h2 {
+  margin-bottom: 1rem;
+}
+
+.checkin-form > label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-weight: 700;
+}
+
+.checkin-input-row {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.checkin-input-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font: inherit;
+  text-transform: uppercase;
+}
+
+.checkin-hint {
+  margin: 0.45rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.checkin-scan-actions {
+  margin-top: 1rem;
+}
+
+.scanner-wrap {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.scanner-wrap[hidden] {
+  display: none;
+}
+
+#start-scan[hidden] {
+  display: none;
+}
+
+.scanner-wrap video {
+  width: min(100%, 480px);
+  max-height: 360px;
+  border-radius: 0.75rem;
+  background: #111;
+  object-fit: cover;
+}
+
+.checkin-result {
+  margin-top: 1rem;
+}
+
+.checkin-message {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  line-height: 1.5;
+}
+
+.checkin-message--error {
+  border-color: #e8b8bf;
+  background: #fff2f3;
+  color: #8b1e2e;
+}
+
+.checkin-message--ok {
+  border-color: #b9e2ca;
+  background: #effaf3;
+  color: #164e30;
+}
+
+.checkin-message--used {
+  border-color: #f0d98c;
+  background: #fff8dc;
+  color: #5c4700;
+}
+
+.checkin-ticket {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+
+.checkin-ticket h3 {
+  margin-bottom: 0.65rem;
+}
+
+.checkin-ticket dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.4rem 0.8rem;
+  margin: 0;
+}
+
+.checkin-ticket dt {
+  color: var(--muted);
+}
+
+.checkin-ticket dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.checkin-ticket .btn {
+  margin-top: 1rem;
+}
+
+@media (max-width: 560px) {
+  .checkin-input-row {
+    flex-direction: column;
+  }
+
+  .checkin-ticket dl {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .checkin-ticket dd {
+    margin-bottom: 0.45rem;
+  }
+}

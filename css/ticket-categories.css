@@ -1,0 +1,461 @@
+/* Kategori tiket: styles for the content wrapper only.
+   Everything is scoped under .tk-page and prefixed tk-, so it will not clash
+   with the shared navbar, sidebar, footer or global style.css. */
+
+.tk-page {
+  --tk-bg: #f2f4f8;
+  --tk-surface: #ffffff;
+  --tk-ink: #151b2e;
+  --tk-muted: #5d667d;
+  --tk-line: #dde2ec;
+  --tk-blue: #2d49d6;
+  --tk-blue-soft: #e6eafc;
+  --tk-gold: #b97a00;
+  --tk-gold-soft: #fbefd0;
+  --tk-gold-fill: #e8a820;
+  --tk-full: #b3361b;
+  --tk-full-soft: #fbe4de;
+
+  background: var(--tk-bg);
+  color: var(--tk-ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  min-width: 0;
+}
+
+.tk-page *,
+.tk-page *::before,
+.tk-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Page header ---------- */
+.tk-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.tk-title {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3vw + 0.5rem, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.tk-sub {
+  margin: 0.5rem 0 0;
+  max-width: 52ch;
+  color: var(--tk-muted);
+  line-height: 1.5;
+}
+
+/* ---------- Buttons ---------- */
+.tk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--tk-blue);
+  color: #fff;
+  font: 600 0.95rem/1 "Instrument Sans", sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.tk-btn:hover {
+  background: #2339b8;
+}
+
+.tk-btn:active {
+  transform: translateY(1px);
+}
+
+.tk-btn--block {
+  width: 100%;
+}
+
+.tk-page :focus-visible {
+  outline: 3px solid var(--tk-blue);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout ---------- */
+.tk-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.5rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.tk-panel {
+  min-width: 0;
+  background: var(--tk-surface);
+  border: 1px solid var(--tk-line);
+  border-radius: 1rem;
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+}
+
+.tk-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.tk-panel__head > div {
+  min-width: 0;
+}
+
+.tk-panel h2 {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.tk-muted {
+  margin: 0.25rem 0 0;
+  color: var(--tk-muted);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.tk-select {
+  width: min(100%, 18rem);
+  min-width: 0;
+  min-height: 2.5rem;
+  max-width: 100%;
+  padding: 0 2rem 0 0.8rem;
+  border: 1px solid var(--tk-line);
+  border-radius: 0.6rem;
+  background-color: var(--tk-surface);
+  color: var(--tk-ink);
+  font: 500 0.9rem "Instrument Sans", sans-serif;
+}
+
+/* ---------- Ticket stubs (the memorable part) ---------- */
+.tk-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tk-ticket {
+  --accent: var(--tk-blue);
+  --accent-soft: var(--tk-blue-soft);
+  --fill: var(--tk-blue);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  background: var(--tk-surface);
+  border: 1px solid var(--tk-line);
+  border-radius: 0.9rem;
+  transition: border-color 0.15s ease;
+}
+
+.tk-ticket:hover {
+  border-color: var(--accent);
+}
+
+.tk-ticket--gold {
+  --accent: var(--tk-gold);
+  --accent-soft: var(--tk-gold-soft);
+  --fill: var(--tk-gold-fill);
+}
+
+.tk-ticket--full {
+  --fill: var(--tk-full);
+}
+
+/* Perforation between the info side and the price stub */
+.tk-ticket__main {
+  padding: 1.1rem 1.25rem 1.2rem;
+  min-width: 0;
+}
+
+.tk-ticket__stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 9.5rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 2px dashed var(--tk-line);
+  background: var(--accent-soft);
+  border-radius: 0 0.9rem 0.9rem 0;
+  text-align: right;
+}
+
+.tk-ticket__stub::before,
+.tk-ticket__stub::after {
+  content: "";
+  position: absolute;
+  left: -0.6rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid var(--tk-line);
+  border-radius: 50%;
+  background: var(--tk-bg);
+}
+
+.tk-ticket__stub::before {
+  top: -0.55rem;
+  clip-path: inset(50% 0 0 0);
+}
+
+.tk-ticket__stub::after {
+  bottom: -0.55rem;
+  clip-path: inset(0 0 50% 0);
+}
+
+.tk-ticket__name {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.tk-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tk-ticket__event {
+  margin: 0.3rem 0 0.9rem;
+  color: var(--tk-muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.tk-price {
+  max-width: 100%;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--tk-ink);
+  white-space: nowrap;
+  overflow-wrap: anywhere;
+}
+
+.tk-status {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--tk-surface);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.tk-ticket--full .tk-status {
+  background: var(--tk-full-soft);
+  color: var(--tk-full);
+}
+
+/* ---------- Quota meter ---------- */
+.tk-meter__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--tk-muted);
+}
+
+.tk-meter__label strong {
+  min-width: 0;
+  color: var(--tk-ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.tk-meter {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--tk-bg);
+  overflow: hidden;
+}
+
+.tk-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--fill, var(--tk-blue));
+}
+
+/* ---------- Summary ---------- */
+.tk-summary {
+  position: sticky;
+  top: 1.25rem;
+}
+
+.tk-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--tk-line);
+}
+
+.tk-stat dt {
+  color: var(--tk-muted);
+  font-size: 0.85rem;
+}
+
+.tk-stat dd {
+  min-width: 0;
+  margin: 0.25rem 0 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.75rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tk-summary .tk-meter {
+  --fill: var(--tk-blue);
+  height: 0.65rem;
+}
+
+.tk-summary .tk-muted {
+  margin: 0.6rem 0 1.25rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .tk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tk-summary {
+    position: static;
+    order: -1;
+  }
+
+  /* The sidebar summary already has its own button on desktop. On smaller
+     screens the header button is enough. */
+  .tk-summary .tk-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .tk-head .tk-btn {
+    width: 100%;
+  }
+
+  .tk-ticket {
+    grid-template-columns: 1fr;
+  }
+
+  .tk-ticket__stub {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    gap: 0.5rem 0.75rem;
+    border-left: 0;
+    border-top: 2px dashed var(--tk-line);
+    border-radius: 0 0 0.9rem 0.9rem;
+    text-align: left;
+  }
+
+  .tk-price {
+    white-space: normal;
+  }
+
+  .tk-ticket__stub::before,
+  .tk-ticket__stub::after {
+    top: -0.55rem;
+    bottom: auto;
+    left: auto;
+    clip-path: none;
+    border: 0;
+  }
+
+  .tk-ticket__stub::before {
+    left: -0.55rem;
+  }
+
+  .tk-ticket__stub::after {
+    right: -0.55rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .tk-panel__head {
+    align-items: stretch;
+  }
+
+  .tk-select {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .tk-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .tk-page {
+    padding-inline: 0.75rem;
+  }
+
+  .tk-panel {
+    padding: 0.9rem;
+  }
+
+  .tk-ticket__main {
+    padding-inline: 0.9rem;
+  }
+
+  .tk-ticket__stub {
+    padding-inline: 0.9rem;
+  }
+
+  .tk-stats {
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-btn,
+  .tk-ticket {
+    transition: none;
+  }
+}

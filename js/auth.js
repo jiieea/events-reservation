@@ -2,7 +2,7 @@
    Catatan: ini simulasi untuk tugas kuliah. Karena semua data ada di browser,
    keamanan sebenarnya hanya bisa dicapai dengan server. */
 const Auth = {
-  SESSION_KEY: DB.PREFIX + "session",
+  SESSION_KEY: DB.PREFIX + "session", //evt_session
   ITER: 1000,
 
   /* ---------- SHA-256 (JavaScript murni, sinkron) ---------- */
@@ -89,7 +89,7 @@ const Auth = {
     return Array.from(a, (b) => b.toString(16).padStart(2, "0")).join("");
   },
 
-  hashPassword(pw, salt) {
+  hashPassword(pw, salt) { 
     let h = this.sha256(salt + ":" + pw);
     for (let i = 1; i < this.ITER; i++) h = this.sha256(h + salt);
     return h;

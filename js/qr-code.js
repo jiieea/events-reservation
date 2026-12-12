@@ -3,6 +3,8 @@
  * Supports QR Model 2 Version 1-L alphanumeric payloads (up to 25 characters),
  * which covers codes such as EVT-K7Q2-9XA1. All QR work stays in this browser.
  */
+
+// qr-code.js untuk mengenerate qr yang dinamis sesuai id dari tiketnya
 const QRCode = (() => {
   "use strict";
 

@@ -5,13 +5,14 @@ document.addEventListener("DOMContentLoaded", () => {
       '<div class="alert alert--error" role="alert">Anda tidak punya akses ke halaman itu.</div>';
   }
 
-  // ambil table events
+  // ambil table events yang statusnya published
   const allEvents = DB.get("events").filter((e) => e.status === "published");
   const types = DB.get("ticketTypes"); // ambil table ticketTypes
   const list = document.getElementById("event-list"); // ambil element dengan ID event-list
-  const filters = document.querySelector(".category-filters");
+  const filters = document.querySelector(".category-filters"); // ambil element dengan class category-filters
 
-  // function render events
+  // function render events secara dinamis 
+  // (jika category == all maka semua events tampil namun jikag bukan maka event akan terfilter sesuai kategori)
   function renderEvents(category = "all") {
     const events =
       category === "all"
@@ -55,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
   }
 
+  // filter event handler
   filters.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-category]");
     if (!button) return;

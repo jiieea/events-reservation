@@ -7,7 +7,7 @@ function buildNav(user, page) {
   // default navigation sebelum user login , tampilannya hanya Beranda dan tiket saya
   const items = [{ href: "index.html", label: "Beranda" }];
   // jika admin yang login , tampilkan admin dan check in
-  if (user && user.role === "admin") {
+  if (user && user.role === "admin") {   // jika user bernilai true dan user.role bernilai admin
     // klo usernya true dan rolenya admin
     items.push(
       { href: "admin.html", label: "Admin" },
@@ -72,6 +72,7 @@ function renderLayout() {
   }
 
   const footer = document.getElementById("app-footer");
+  // jika footer bernilai true atau footer ada maka footer akan terender.
   if (footer) {
     footer.innerHTML = `
       <footer class="site-footer">
